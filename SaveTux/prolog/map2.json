@@ -1,0 +1,7 @@
+{
+  "title": "E1M2: SERVER CORE",
+  "portrait": "textures/tux.png",
+  "bgTexture": "textures/07_server_rack.png",
+  "tileSize": 32,
+  "lore": "ТИ У СЕРВЕРНІЙ.\nЗЛАМАЙ ЗАХИСТ ТА НАКАТИ\nAZURE LINUX НА ГОЛОВНЕ ЯДРО\n(ЗЕЛЕНИЙ ПК З TUXOM).\n\nНЕ ДАЙ ДЕМОНАМ ТЕЛЕМЕТРІЇ\nЗУПИНИТИ ЗАВАНТАЖЕННЯ."
+}

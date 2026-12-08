@@ -1,0 +1,7 @@
+{
+  "title": "E1M1: RECEPTION BREACH",
+  "portrait": "textures/thinkpad.png",
+  "bgTexture": "textures/07_server_rack.png",
+  "tileSize": 32,
+  "lore": "ТИ — ХАКЕР ВІЛЬНОГО КОДУ.\nНАВАЛА MICROSOFT ЗНИЩИЛА ТВОЇХ БРАТІВ.\n\nПРОБИЙСЯ КРІЗЬ ОХОРОНУ,\nЗНИЩ УСІХ ВОРОГІВ У СЕКТОРІ\nТА ДОБЕРИСЯ ДО СЕРВЕРНОЇ."
+}
