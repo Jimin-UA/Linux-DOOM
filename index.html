@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" />
+<link
+  href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+  rel="stylesheet"
+/>
+  <title>LINUX DOOM // Demo Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #090a0d;
+      color: #e6ecf2;
+      font-family: monospace;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @font-face {
+  font-family: "MichromaCustom";
+  src: url("font/Michroma.ttf") format("truetype");
+  font-display: swap;
+}
+
+* {
+  font-family: "MichromaCustom", monospace;
+}
+
+#prolog-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  background: #07090e;
+  overflow: hidden;
+}
+#prolog-screen.active {
+  display: block;
+}
+#prolog-bg {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  background-size: 128px 128px; /* або 512px 512px для великої текстури */
+  filter: brightness(0.45) contrast(1.1);
+}
+#prolog-melt-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+#prolog-melt-canvas.melting {
+  opacity: 1;
+}
+#prolog-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 36px;
+}
+#prolog-portrait {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border: 2px solid #7ee787;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+  background: #10141c;
+}
+#prolog-text-box {
+  max-width: 720px;
+  background: rgba(8, 11, 18, 0.78);
+  border-left: 3px solid #58a6ff;
+  padding: 18px 22px;
+}
+#prolog-title {
+  font-size: 18px;
+  color: #7ee787;
+  margin-bottom: 10px;
+}
+#prolog-lore {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #e6ecf2;
+  white-space: pre-line;
+}
+#prolog-skip {
+  margin-top: 16px;
+  font-size: 11px;
+  color: #9aa7b2;
+}
+
+#quest-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 7, 12, 0.92);
+}
+#quest-modal.active {
+  display: flex;
+}
+#quest-box {
+  width: min(560px, 90vw);
+  border: 2px solid #58a6ff;
+  background: #0d131d;
+  padding: 22px;
+}
+    #game-wrap {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 177.78vh;
+      max-height: 62.5vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    canvas#screen {
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: #000;
+      cursor: crosshair;
+      display: block;
+    }
+    #overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 10, 14, 0.84);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      padding: 20px;
+    }
+    #overlay.hidden { display: none; }
+    button {
+      background: #1b2836;
+      color: #7ee787;
+      border: 1px solid #7ee787;
+      padding: 8px 18px;
+      font-family: monospace;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { background: #26394d; }
+    .hint { color: #9aa7b2; font-size: 12px; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="screen" width="320" height="200"></canvas>
+    <div id="prolog-screen">
+  <div id="prolog-bg"></div>
+  <canvas id="prolog-melt-canvas" width="320" height="200"></canvas>
+  <div id="prolog-content">
+    <img id="prolog-portrait" src="" alt="prolog portrait" />
+    <div id="prolog-text-box">
+      <div id="prolog-title"></div>
+      <div id="prolog-lore"></div>
+      <div id="prolog-skip">[SPACE / ENTER / КЛІК] — ПРОДОВЖИТИ</div>
+    </div>
+  </div>
+</div>
+
+<div id="quest-modal">
+  <div id="quest-box">
+    <h3 id="quest-title" style="color:#7ee787;margin-bottom:10px;">MS SERVER TERMINAL</h3>
+    <p id="quest-desc" style="font-size:12px;line-height:1.6;color:#d6dee8;margin-bottom:14px;"></p>
+    <div id="quest-body"></div>
+  </div>
+</div>
+    <div id="overlay">
+      <h2>RESCUE LINUX — DEMO BUILD</h2>
+      <p class="hint">
+        WASD / Стрілки — рух &nbsp;|&nbsp; Миша — поворот &nbsp;|&nbsp; ЛКМ / Space — дія<br/>
+        [1] ThinkPad (∞) &nbsp;|&nbsp; [2] Arch Disc (урон) &nbsp;|&nbsp; [3] Ventoy USB (заморозка) &nbsp;|&nbsp; M — звук
+      </p>
+      <button id="start-btn" type="button">ЗАПУСТИТИ</button>
+    </div>
+  </div>
+
+  <script src="src/maps/map1.js"></script>
+  <script src="src/maps/map2.js"></script>
+  <script src="src/maps/map3.js"></script>
+
+<script src="src/prolog.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/player.js"></script>
+<script src="src/quests.js"></script>
+<script src="src/bsod_particles.js"></script>
+<script src="src/fedora_cutscene.js"></script>
+<script src="src/minigame.js"></script>
+<script src="src/credits.js"></script>
+<script src="src/weapons.js"></script>
+<script src="src/explosions.js"></script>
+<script src="src/enemies.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/menu.js"></script>
+<script src="src/engine.js"></script>
+</body>
+</html>

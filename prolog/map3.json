@@ -1,0 +1,7 @@
+{
+  "title": "E1M3: BILL'S LAIR",
+  "portrait": "textures/bill.png",
+  "bgTexture": "textures/07_server_rack.png",
+  "tileSize": 32,
+  "lore": "БІЛЛ ГЕЙТС ВОЗНЕНАВИДІВ ТЕБЕ\nЗА ВТРАЧЕНИЙ КОНТРОЛЬ.\n\nТИ У ЙОГО ЛІГВІ.\nПОПЕРЕДУ — ФІНАЛЬНИЙ БІЙ\nЗ БОСОМ БЕЗ ПРАВА НА ПОМИЛКУ."
+}
