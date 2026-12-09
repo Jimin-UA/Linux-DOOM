@@ -6,7 +6,7 @@
     { name: "Макс", badge: "Тиранід", style: "admin_purple" },
     { name: "Lucia Krzyszto...", badge: "Нічна Ельдарка", style: "emerald" },
     { name: "Dana the Arch...", badge: "Archana Vintage", style: "plain" },
-    { name: "유키", badge: "Бешкетник", style: "plain" },
+    { name: "유키", badge: "Лексмеханік", style: "emerald" },
     { name: "Kaptur", badge: "Маленький Фюрер", style: "plain" },
     { name: "Zxcian", badge: "Дотер", style: "plain" },
     { name: "Marmex Mander", badge: "Кібер Фуррі", style: "plain" },
